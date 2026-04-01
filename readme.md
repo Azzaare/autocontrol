@@ -23,7 +23,7 @@ It only works on `PUP` main job.
   Saves your current automaton head/frame/attachments as a user set.
 - `//acon equipset <setname>`
   Equips the requested set and then follows normal AutoActivate / AutoDeusExAutomata behavior.
-- `//acon equip_nodeploy <setname>`
+- `//acon equip_noactivate <setname>`
   Equips the requested set without auto-activating afterward. Useful for partial or prep-only sets such as `st_skillups`.
 - `//acon attlist <setname>`
   Prints the resolved contents of a set.
@@ -42,7 +42,7 @@ Examples:
 - `//acon equipset st_turtle_tank`
 - `//acon equipset st_overdrive`
 - `//acon equipset st_overdrive_mdt`
-- `//acon equip_nodeploy st_skillups`
+- `//acon equip_noactivate st_skillups`
 
 ### Family Discovery
 - `//acon families`
@@ -108,7 +108,7 @@ AutoControl supports two optional post-swap actions:
   Uses `Deus Ex Automata` if `Activate` is unavailable and this option is enabled.
 
 If you want to prepare a set without summoning the automaton, use:
-- `//acon equip_nodeploy <setname>`
+- `//acon equip_noactivate <setname>`
 
 ## Burden Tracker
 The burden tracker and maneuver timers remain independent of the String Theory preset system.

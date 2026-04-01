@@ -165,7 +165,7 @@ local string_theory_family_help = {
         title = 'Skill-ups',
         purpose = 'Minimal utility attachment setup for automaton skill-up sessions.',
         maneuvers = 'Usually Water-based support for Percolator setups.',
-        variants = 'st_skillups. Use equip_nodeploy here when you do not want auto-Activate.'
+        variants = 'st_skillups. Use equip_noactivate here when you do not want auto-Activate.'
     }
 }
 
@@ -761,11 +761,11 @@ windower.register_event('addon command', function(comm, ...)
         if args[1] then
             attach_set(args[1])
         end
-    elseif comm == 'equip_nodeploy' or comm == 'equipnodeploy' then
+    elseif comm == 'equip_noactivate' or comm == 'equipnoactivate' then
         if args[1] then
             attach_set(args[1], false)
         else
-            log('Usage: //acon equip_nodeploy <setname>')
+            log('Usage: //acon equip_noactivate <setname>')
         end
     elseif comm == 'setlist' then
         get_autoset_list()
@@ -818,7 +818,7 @@ windower.register_event('addon command', function(comm, ...)
         log('  2. setlist - list all saved automaton sets.')
         log('  3. saveset <setname> - saves <setname> to your settings.')
         log('  4. equipset <setname> - equips <setname> to your automaton.')
-        log('  5. equip_nodeploy <setname> - equips <setname> without auto-activating the automaton.')
+        log('  5. equip_noactivate <setname> - equips <setname> without auto-activating the automaton.')
         log('  6. attlist <setname> - gets the attachment list for <setname>')
         log('  7. families [group] - lists available String Theory families, optionally filtered by group.')
         log('  8. variants <family> - lists aliases and explicit variants for a String Theory family.')
