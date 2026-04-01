@@ -331,6 +331,45 @@ local function notify_gearswap_profile(profile_name)
     end
 end
 
+local function notify_xivparty_set(set_name)
+    if set_name then
+        windower.send_ipc_message('pup_acset:' .. set_name)
+    end
+end
+
+local function autosets_match(left, right)
+    if not left or not right then
+        return false
+    end
+
+    return left:map(string.lower):equals(right:map(string.lower))
+end
+
+local function get_current_equipped_set_name()
+    if windower.ffxi.get_player().main_job_id ~= 18 then
+        return nil
+    end
+
+    local current = get_current_autoset()
+    if not current then
+        return nil
+    end
+
+    for name, autoset in pairs(string_theory_library.autosets) do
+        if autosets_match(autoset, current) then
+            return name
+        end
+    end
+
+    for name, autoset in pairs(settings.autosets or {}) do
+        if autosets_match(autoset, current) then
+            return name
+        end
+    end
+
+    return nil
+end
+
 local function resolve_family_prefix(query)
     if not query then
         return nil
@@ -577,6 +616,7 @@ function set_attachments_from_autoset(resolution,slot,should_deploy)
         else
             log(windower.ffxi.get_mjob_data().name..' has been equipped with the '..resolution.resolved_name..' set.')
             notify_gearswap_profile(resolution.profile_name)
+            notify_xivparty_set(resolution.resolved_name)
             if not should_deploy then
                 return
             elseif petlessZones:contains(windower.ffxi.get_info().zone) then 
@@ -839,5 +879,21 @@ windower.register_event("job change", function(main_job_id)
         burden_hud:show()
     else
         burden_hud:hide()
+    end
+end)
+
+windower.register_event('ipc message', function(message)
+    if message == 'pup_ac_req:current' then
+        local current_set_name = get_current_equipped_set_name()
+        if current_set_name then
+            notify_xivparty_set(current_set_name)
+        end
+    end
+end)
+
+windower.register_event('load', function()
+    local current_set_name = get_current_equipped_set_name()
+    if current_set_name then
+        notify_xivparty_set(current_set_name)
     end
 end)
